@@ -20,7 +20,7 @@
       --danger: #B91C1C;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--cream); color: var(--text); min-height: 100vh; padding-bottom: 76px; }
+    body { background: var(--cream); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
     .hidden { display: none !important; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -32,6 +32,7 @@
     .btn-gold { background: var(--gold); color: var(--white); }
     .btn-outline { background: var(--white); color: var(--navy); border: 1px solid var(--border); }
     .btn-danger { background: #FEE2E2; color: var(--danger); }
+    .btn-success { background: #CCFBF1; color: var(--success); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn-block { width: 100%; }
 
@@ -63,13 +64,13 @@
     .topbar-left { display: flex; align-items: center; gap: 10px; }
     .topbar-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
     .topbar-sub { font-size: 11px; color: var(--gold-light); }
-    .topbar-right { display: flex; align-items: center; gap: 8px; }
-    .sync-badge { font-size: 11px; padding: 4px 8px; border-radius: 20px; background: rgba(255,255,255,0.12); color: var(--gold-light); border: 1px solid rgba(226,207,166,0.35); cursor: pointer; }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .sync-badge { font-size: 11px; padding: 5px 8px; border-radius: 20px; background: rgba(255,255,255,0.12); color: var(--gold-light); border: 1px solid rgba(226,207,166,0.35); cursor: pointer; }
 
     /* Container & Cards */
-    .container { max-width: 900px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
     .card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(11,45,89,0.03); }
-    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi { background: var(--white); border: 1px solid var(--gold-light); border-radius: 12px; padding: 12px; border-left: 4px solid var(--gold); }
@@ -77,31 +78,37 @@
     .kpi-val { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 4px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 520px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: var(--cream-dark); color: var(--navy); font-weight: 700; font-size: 12px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: var(--cream-dark); color: var(--navy); font-weight: 700; font-size: 12px; white-space: nowrap; }
     .badge { display: inline-block; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
     .badge-paid { background: #CCFBF1; color: var(--success); }
     .badge-partial { background: #FEF3C7; color: #B45309; }
     .badge-owner { background: #E0E7FF; color: var(--navy); }
     .badge-emp { background: var(--cream-dark); color: var(--text); }
+    .badge-inactive { background: #FEE2E2; color: var(--danger); }
 
     /* Bottom Navigation */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 30; }
-    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 8px; }
+    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
     .nav-btn.active { color: var(--navy); background: var(--cream-dark); }
 
     /* Modal / Invoice Print */
     .modal-bg { position: fixed; inset: 0; background: rgba(7,30,61,0.6); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
     .modal-card { background: var(--white); width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; border-radius: 14px; padding: 20px; }
+    .modal-card-sm { max-width: 460px; }
     .inv-box { border: 1px solid var(--navy); padding: 16px; border-radius: 6px; background: #FFF; }
     .inv-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 12px; gap: 10px; }
     .inv-title { font-size: 18px; font-weight: 800; color: var(--navy); }
     .inv-meta { font-size: 12px; text-align: right; line-height: 1.5; }
     .inv-section { border: 1px solid #CBD5E1; border-radius: 6px; padding: 10px; margin-bottom: 10px; font-size: 12px; }
     .inv-sec-head { font-weight: 700; color: var(--navy); margin-bottom: 6px; text-transform: uppercase; font-size: 11px; }
-    .video-preview { width: 100%; max-width: 300px; border-radius: 10px; border: 2px solid var(--gold); background: #000; display: block; margin-top: 8px; }
+    .video-preview { width: 100%; max-width: 320px; border-radius: 10px; border: 2px solid var(--gold); background: #000; display: block; margin-top: 8px; }
+    .clip-thumb { width: 96px; height: 64px; border-radius: 6px; border: 1px solid var(--gold); object-fit: cover; background: #000; }
+    .action-group { display: flex; gap: 4px; flex-wrap: wrap; }
+    .meta-box { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--navy); margin-bottom: 10px; }
 
     @media print {
       body * { visibility: hidden; }
@@ -177,7 +184,7 @@
       </div>
       <div class="topbar-right">
         <button id="syncBadge" class="sync-badge" onclick="syncFromCloud(true)">Sync Now</button>
-        <button class="btn btn-gold btn-sm" onclick="logout()">Logout</button>
+        <button class="btn btn-gold btn-sm" onclick="logout()">Log Out</button>
       </div>
     </header>
 
@@ -186,7 +193,7 @@
       <section id="view-dashboard">
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-label">Total Sales</div><div class="kpi-val" id="kpiSales">₹0</div></div>
-          <div class="kpi"><div class="kpi-label">Total Bills</div><div class="kpi-val" id="kpiBills">0</div></div>
+          <div class="kpi"><div class="kpi-label">Prescriptions</div><div class="kpi-val" id="kpiRx">0</div></div>
           <div class="kpi"><div class="kpi-label">Balance Due</div><div class="kpi-val" id="kpiDue">₹0</div></div>
           <div class="kpi"><div class="kpi-label">Attendance Logs</div><div class="kpi-val" id="kpiAtt">0</div></div>
         </div>
@@ -194,7 +201,10 @@
         <div class="card">
           <div class="card-title">
             <span>Recent Bills & Invoices</span>
-            <button class="btn btn-primary btn-sm" onclick="switchTab('billing')">+ New Bill</button>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="switchTab('rx')">+ New Rx</button>
+              <button class="btn btn-primary btn-sm" onclick="switchTab('billing')">+ New Bill</button>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -205,37 +215,54 @@
         </div>
       </section>
 
-      <!-- ATTENDANCE -->
+      <!-- ATTENDANCE (LOGIN & LOGOUT WITH DATE, TIME, LOCATION & VIDEO) -->
       <section id="view-attendance" class="hidden">
         <div class="card">
-          <div class="card-title"><span>Live Attendance (GPS + Video Verification)</span></div>
+          <div class="card-title"><span>Shift Login & Logout Verification (Date, Time, GPS & Video)</span></div>
           <div id="attMsg" class="alert alert-success hidden"></div>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Capture your current date, time, GPS location, and optional live selfie video before punching in or out.</p>
+
+          <div class="meta-box" id="liveShiftMeta">
+            <div><strong>Live Date & Time:</strong> <span id="liveClock">--</span></div>
+            <div><strong>GPS Location:</strong> <span id="gpsStatus">Not captured yet</span></div>
+            <div><strong>Video Clip Status:</strong> <span id="videoClipStatus">No clip recorded yet</span></div>
+          </div>
+
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <button class="btn btn-outline btn-sm" onclick="getGpsLocation()">📍 Get GPS Location</button>
+            <button class="btn btn-outline btn-sm" onclick="getGpsLocation()">📍 Capture GPS Location</button>
             <button class="btn btn-outline btn-sm" onclick="startCamera()">🎥 Open Front Camera</button>
+            <button class="btn btn-gold btn-sm" id="btnRecordClip" onclick="recordShiftVideoClip()">⏺ Record 3s Selfie Video</button>
             <button class="btn btn-outline btn-sm" onclick="stopCamera()">Stop Camera</button>
           </div>
-          <div id="gpsStatus" style="font-size:12px; color:var(--navy); font-weight:600; margin-bottom:6px;">Location: Not captured yet</div>
-          <video id="cameraVideo" class="video-preview hidden" autoplay playsinline muted></video>
-          <div style="display:flex; gap:10px; margin-top:12px;">
-            <button class="btn btn-primary" onclick="markAttendance('Punch In')">✅ Punch In</button>
-            <button class="btn btn-gold" onclick="markAttendance('Punch Out')">🚪 Punch Out</button>
+
+          <div class="row-2" style="align-items:start;">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--navy);">Live Camera Preview</div>
+              <video id="cameraVideo" class="video-preview hidden" autoplay playsinline muted></video>
+            </div>
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--navy);">Recorded Video Clip Playback</div>
+              <video id="recordedPlayback" class="video-preview hidden" controls playsinline></video>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="submitShiftEvent('Login (Punch In)')">✅ Login with Date, Time, GPS & Video</button>
+            <button class="btn btn-danger" onclick="submitShiftEvent('Logout (Punch Out)')">🚪 Logout with Date, Time, GPS & Video</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>Attendance History</span></div>
+          <div class="card-title"><span>Login & Logout Attendance History</span></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Staff</th><th>Type</th><th>Date & Time</th><th>Location</th><th>Video</th></tr></thead>
+              <thead><tr><th>Staff</th><th>Event</th><th>Date & Time</th><th>GPS Location</th><th>Video Clip</th></tr></thead>
               <tbody id="attBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- PRESCRIPTIONS -->
+      <!-- PRESCRIPTIONS (Rx) -->
       <section id="view-rx" class="hidden">
         <div class="card">
           <div class="card-title"><span>Add Eye Prescription (Rx)</span></div>
@@ -277,10 +304,10 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span>Saved Prescriptions</span></div>
+          <div class="card-title"><span>Saved Prescriptions Directory</span></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Customer</th><th>Phone</th><th>OD (R)</th><th>OS (L)</th><th>Lens</th></tr></thead>
+              <thead><tr><th>Customer</th><th>Phone</th><th>OD (R)</th><th>OS (L)</th><th>Lens</th><th>Doctor</th></tr></thead>
               <tbody id="rxBody"></tbody>
             </table>
           </div>
@@ -335,10 +362,13 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span>Users & Staff Directory</span></div>
+          <div class="card-title">
+            <span>Users & Staff Directory</span>
+            <button class="btn btn-outline btn-sm" onclick="toggleStaffPasswords()" id="togglePwDirBtn">Show Passwords</button>
+          </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Name</th><th>Mobile</th><th>Role</th><th>Password</th><th>Status</th><th>Action</th></tr></thead>
+              <thead><tr><th>Name</th><th>Mobile</th><th>Role</th><th>Password</th><th>Status</th><th>Actions</th></tr></thead>
               <tbody id="staffBody"></tbody>
             </table>
           </div>
@@ -349,10 +379,47 @@
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span>📊</span>Dashboard</button>
       <button class="nav-btn" data-tab="attendance" onclick="switchTab('attendance')"><span>📍</span>Attendance</button>
-      <button class="nav-btn" data-tab="rx" onclick="switchTab('rx')"><span>👓</span>Rx</button>
+      <button class="nav-btn" data-tab="rx" onclick="switchTab('rx')"><span>👓</span>Prescriptions</button>
       <button class="nav-btn" data-tab="billing" onclick="switchTab('billing')"><span>🧾</span>Billing</button>
       <button class="nav-btn hidden" id="navStaff" data-tab="staff" onclick="switchTab('staff')"><span>👥</span>Staff</button>
     </nav>
+  </div>
+
+  <!-- EDIT EMPLOYEE MODAL -->
+  <div id="editEmpModal" class="modal-bg hidden">
+    <div class="modal-card modal-card-sm">
+      <div class="card-title">
+        <span>Edit Employee Details</span>
+        <button class="btn btn-outline btn-sm" onclick="closeEditEmp()">Close</button>
+      </div>
+      <input type="hidden" id="editEmpId" />
+      <div class="form-group"><label>Employee Name</label><input id="editEmpName" class="form-control" /></div>
+      <div class="form-group"><label>Mobile Number (Login ID)</label><input id="editEmpPhone" class="form-control" type="tel" /></div>
+      <div class="form-group"><label>Password / PIN</label><input id="editEmpPass" class="form-control" /></div>
+      <div class="form-group">
+        <label>Account Status</label>
+        <select id="editEmpActive" class="form-control">
+          <option value="true">Active (Can Login)</option>
+          <option value="false">Inactive (Blocked)</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <button class="btn btn-outline" onclick="closeEditEmp()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveEditEmp()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO CLIP PREVIEW MODAL -->
+  <div id="clipModal" class="modal-bg hidden">
+    <div class="modal-card modal-card-sm">
+      <div class="card-title">
+        <span id="clipModalTitle">Attendance Video Clip</span>
+        <button class="btn btn-outline btn-sm" onclick="closeClipModal()">Close</button>
+      </div>
+      <div id="clipModalMeta" class="meta-box"></div>
+      <video id="modalClipVideo" class="video-preview" style="max-width:100%;" controls autoplay playsinline></video>
+    </div>
   </div>
 
   <!-- INVOICE MODAL -->
@@ -389,8 +456,20 @@
     let state = {
       users: [], attendance: [], prescriptions: [], bills: [],
       currentUser: null, loginRole: "owner", activeBill: null,
-      lastGps: "Not captured", videoStream: null, showPasswords: false
+      lastGps: "Not captured", videoStream: null, recordedClipUrl: null,
+      recordedClipLabel: "No clip recorded yet", showPasswords: false
     };
+
+    const clipStore = {}; // in-memory blob URLs per attendance id
+
+    function startClock() {
+      const tick = () => {
+        const el = document.getElementById("liveClock");
+        if (el) el.textContent = new Date().toLocaleString("en-IN");
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
 
     function loadLocal() {
       try {
@@ -402,7 +481,6 @@
         state.users = [...DEFAULT_USERS];
         state.bills = [...DEFAULT_BILLS];
       }
-      // Guarantee both owner accounts stay intact
       DEFAULT_USERS.slice(0, 2).forEach(owner => {
         const idx = state.users.findIndex(u => u.id === owner.id);
         if (idx >= 0) state.users[idx] = { ...owner };
@@ -446,13 +524,13 @@
       }
     }
 
-    async function pushToCloud(sheetName, row) {
+    async function pushToCloud(sheetName, row, action = "append") {
       try {
         await fetch(CLOUD_SYNC_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "append", sheetName, row })
+          body: JSON.stringify({ action, sheetName, row })
         });
         document.getElementById("syncBadge").textContent = "☁ Saved";
       } catch (e) {
@@ -490,7 +568,7 @@
         u.active !== false
       );
       if (!user) {
-        err.textContent = "Invalid mobile number, password, or role tab.";
+        err.textContent = "Invalid mobile number, password, role tab, or account deactivated.";
         err.classList.remove("hidden");
         return;
       }
@@ -523,24 +601,31 @@
 
     function getGpsLocation() {
       const out = document.getElementById("gpsStatus");
-      if (!navigator.geolocation) { out.textContent = "Location: GPS not supported"; return; }
-      out.textContent = "Location: Fetching GPS...";
+      if (!navigator.geolocation) { out.textContent = "GPS not supported on this device"; return; }
+      out.textContent = "Fetching GPS...";
       navigator.geolocation.getCurrentPosition(pos => {
         state.lastGps = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
-        out.textContent = `Location: ${state.lastGps}`;
+        out.textContent = state.lastGps;
       }, () => {
-        out.textContent = "Location: Permission denied or unavailable";
+        state.lastGps = "GPS permission denied";
+        out.textContent = state.lastGps;
       });
     }
 
     async function startCamera() {
       const video = document.getElementById("cameraVideo");
       try {
-        state.videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+        state.videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
         video.srcObject = state.videoStream;
         video.classList.remove("hidden");
       } catch (e) {
-        alert("Camera permission blocked or unavailable on this device.");
+        try {
+          state.videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+          video.srcObject = state.videoStream;
+          video.classList.remove("hidden");
+        } catch (err) {
+          alert("Camera permission blocked or unavailable on this device.");
+        }
       }
     }
 
@@ -553,16 +638,46 @@
       if (video) video.classList.add("hidden");
     }
 
-    function markAttendance(type) {
+    async function recordShiftVideoClip() {
+      if (!state.videoStream) await startCamera();
+      if (!state.videoStream || typeof MediaRecorder === "undefined") {
+        alert("Video recording is not supported in this browser/WebView.");
+        return;
+      }
+      const statusEl = document.getElementById("videoClipStatus");
+      const btn = document.getElementById("btnRecordClip");
+      btn.disabled = true;
+      statusEl.textContent = "Recording 3s selfie clip...";
+      const chunks = [];
+      const recorder = new MediaRecorder(state.videoStream);
+      recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
+        const url = URL.createObjectURL(blob);
+        state.recordedClipUrl = url;
+        state.recordedClipLabel = `Clip recorded (${Math.max(1, Math.round(blob.size / 1024))} KB)`;
+        statusEl.textContent = state.recordedClipLabel;
+        const pb = document.getElementById("recordedPlayback");
+        pb.src = url;
+        pb.classList.remove("hidden");
+        btn.disabled = false;
+      };
+      recorder.start();
+      setTimeout(() => { if (recorder.state !== "inactive") recorder.stop(); }, 3000);
+    }
+
+    function submitShiftEvent(eventType) {
       const now = new Date();
+      const id = "ATT-" + Date.now();
+      if (state.recordedClipUrl) clipStore[id] = state.recordedClipUrl;
       const row = {
-        id: "ATT-" + Date.now(),
+        id,
         userName: state.currentUser.name,
         phone: state.currentUser.phone,
-        type,
+        type: eventType,
         dateTime: now.toLocaleString("en-IN"),
         location: state.lastGps,
-        videoStatus: state.videoStream ? "Verified (Live)" : "Not recorded",
+        videoStatus: state.recordedClipUrl ? "Clip Ready" : (state.videoStream ? "Live Camera Only" : "No Video"),
         createdAt: now.toISOString()
       };
       state.attendance.unshift(row);
@@ -570,8 +685,28 @@
       pushToCloud("Attendance", row);
       renderAll();
       const msg = document.getElementById("attMsg");
-      msg.textContent = `${type} recorded at ${row.dateTime}`;
+      msg.textContent = `${eventType} saved — ${row.dateTime} | GPS: ${row.location} | Video: ${row.videoStatus}`;
       msg.classList.remove("hidden");
+    }
+
+    function viewAttendanceClip(id) {
+      const url = clipStore[id];
+      const rec = state.attendance.find(a => a.id === id);
+      if (!url) {
+        alert("Video clip is only kept in active session memory on the recording device (Google Sheets stores the text status).");
+        return;
+      }
+      document.getElementById("clipModalTitle").textContent = `${rec ? rec.type : "Shift"} Video — ${rec ? rec.userName : ""}`;
+      document.getElementById("clipModalMeta").innerHTML = `<strong>Date & Time:</strong> ${rec.dateTime}<br/><strong>GPS:</strong> ${rec.location}`;
+      const v = document.getElementById("modalClipVideo");
+      v.src = url;
+      document.getElementById("clipModal").classList.remove("hidden");
+    }
+
+    function closeClipModal() {
+      const v = document.getElementById("modalClipVideo");
+      v.pause();
+      document.getElementById("clipModal").classList.add("hidden");
     }
 
     function saveRx() {
@@ -590,9 +725,9 @@
         osAxis: document.getElementById("osAxis").value.trim(),
         osAdd: document.getElementById("osAdd").value.trim(),
         osPd: document.getElementById("osPd").value.trim(),
-        lensType: document.getElementById("rxLens").value.trim(),
+        lensType: document.getElementById("rxLens").value.trim() || "Standard",
         frameDetails: document.getElementById("rxFrame").value.trim(),
-        doctor: document.getElementById("rxDoctor").value.trim(),
+        doctor: document.getElementById("rxDoctor").value.trim() || "Dr. G.N. Patil",
         createdAt: new Date().toISOString()
       };
       state.prescriptions.unshift(row);
@@ -702,11 +837,19 @@
       window.open(`https://wa.me/91${String(b.phone).replace(/\D/g, "")}?text=${text}`, "_blank");
     }
 
+    /* STAFF MANAGEMENT */
+    function toggleStaffPasswords() {
+      state.showPasswords = !state.showPasswords;
+      document.getElementById("togglePwDirBtn").textContent = state.showPasswords ? "Hide Passwords" : "Show Passwords";
+      renderAll();
+    }
+
     function addEmployee() {
       const name = document.getElementById("empName").value.trim();
       const phone = document.getElementById("empPhone").value.trim();
       const password = document.getElementById("empPass").value.trim();
       if (!name || !phone || !password) { alert("Please fill name, mobile, and password."); return; }
+      if (state.users.some(u => String(u.phone).trim() === phone)) { alert("An account with this mobile number already exists."); return; }
       const row = { id: "EMP-" + Date.now(), name, phone, password, role: "employee", active: true };
       state.users.push(row);
       saveLocal();
@@ -715,14 +858,55 @@
       document.getElementById("empPhone").value = "";
       document.getElementById("empPass").value = "";
       const msg = document.getElementById("staffMsg");
-      msg.textContent = `Added ${name} (${phone})`;
+      msg.textContent = `Added employee: ${name} (${phone})`;
       msg.classList.remove("hidden");
       renderAll();
     }
 
+    function openEditEmp(id) {
+      const u = state.users.find(x => x.id === id);
+      if (!u) return;
+      document.getElementById("editEmpId").value = u.id;
+      document.getElementById("editEmpName").value = u.name;
+      document.getElementById("editEmpPhone").value = u.phone;
+      document.getElementById("editEmpPass").value = u.password;
+      document.getElementById("editEmpActive").value = String(u.active !== false);
+      document.getElementById("editEmpModal").classList.remove("hidden");
+    }
+
+    function closeEditEmp() { document.getElementById("editEmpModal").classList.add("hidden"); }
+
+    function saveEditEmp() {
+      const id = document.getElementById("editEmpId").value;
+      const name = document.getElementById("editEmpName").value.trim();
+      const phone = document.getElementById("editEmpPhone").value.trim();
+      const password = document.getElementById("editEmpPass").value.trim();
+      const active = document.getElementById("editEmpActive").value === "true";
+      if (!name || !phone || !password) { alert("Name, mobile, and password cannot be empty."); return; }
+      const idx = state.users.findIndex(u => u.id === id);
+      if (idx === -1) return;
+      state.users[idx] = { ...state.users[idx], name, phone, password, active };
+      saveLocal();
+      pushToCloud("Users", state.users[idx]);
+      closeEditEmp();
+      const msg = document.getElementById("staffMsg");
+      msg.textContent = `Updated details for ${name}`;
+      msg.classList.remove("hidden");
+      renderAll();
+    }
+
+    function toggleEmpStatus(id) {
+      const idx = state.users.findIndex(u => u.id === id);
+      if (idx === -1) return;
+      state.users[idx].active = !(state.users[idx].active !== false);
+      saveLocal();
+      renderAll();
+    }
+
     function removeEmployee(id) {
-      if (!confirm("Remove this employee?")) return;
-      state.users = state.users.filter(u => u.id !== id);
+      const u = state.users.find(x => x.id === id);
+      if (!u || !confirm(`Remove employee "${u.name}"?`)) return;
+      state.users = state.users.filter(x => x.id !== id);
       saveLocal();
       renderAll();
     }
@@ -731,7 +915,7 @@
       const totalSales = state.bills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
       const totalDue = state.bills.reduce((s, b) => s + Number(b.balanceDue || 0), 0);
       document.getElementById("kpiSales").textContent = "₹" + totalSales.toLocaleString("en-IN");
-      document.getElementById("kpiBills").textContent = state.bills.length;
+      document.getElementById("kpiRx").textContent = state.prescriptions.length;
       document.getElementById("kpiDue").textContent = "₹" + totalDue.toLocaleString("en-IN");
       document.getElementById("kpiAtt").textContent = state.attendance.length;
 
@@ -746,26 +930,56 @@
       `).join("");
 
       document.getElementById("attBody").innerHTML = state.attendance.map(a => `
-        <tr><td>${a.userName}</td><td>${a.type}</td><td>${a.dateTime}</td><td>${a.location}</td><td>${a.videoStatus}</td></tr>
-      `).join("") || `<tr><td colspan="5" style="color:var(--muted);">No attendance logs yet.</td></tr>`;
+        <tr>
+          <td><strong>${a.userName}</strong></td>
+          <td>${a.type}</td>
+          <td>${a.dateTime}</td>
+          <td>${a.location}</td>
+          <td>
+            ${clipStore[a.id]
+              ? `<button class="btn btn-primary btn-sm" onclick="viewAttendanceClip('${a.id}')">▶ Play Clip</button>`
+              : `<span style="font-size:11px; color:var(--muted);">${a.videoStatus || "No Video"}</span>`}
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" style="color:var(--muted);">No login/logout attendance logs yet.</td></tr>`;
 
       document.getElementById("rxBody").innerHTML = state.prescriptions.map(r => `
-        <tr><td>${r.customerName}</td><td>${r.phone || "-"}</td><td>${r.odSph}/${r.odCyl}</td><td>${r.osSph}/${r.osCyl}</td><td>${r.lensType}</td></tr>
-      `).join("") || `<tr><td colspan="5" style="color:var(--muted);">No prescriptions saved yet.</td></tr>`;
+        <tr>
+          <td><strong>${r.customerName}</strong></td>
+          <td>${r.phone || "-"}</td>
+          <td>${r.odSph || "-"} / ${r.odCyl || "-"} (${r.odAxis || "-"})</td>
+          <td>${r.osSph || "-"} / ${r.osCyl || "-"} (${r.osAxis || "-"})</td>
+          <td>${r.lensType || "-"}</td>
+          <td>${r.doctor || "-"}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" style="color:var(--muted);">No prescriptions saved yet.</td></tr>`;
 
-      document.getElementById("staffBody").innerHTML = state.users.map(u => `
+      document.getElementById("staffBody").innerHTML = state.users.map(u => {
+        const isActive = u.active !== false;
+        const pwDisplay = state.showPasswords ? u.password : "••••••";
+        return `
         <tr>
           <td><strong>${u.name}</strong></td>
           <td>${u.phone}</td>
           <td><span class="badge ${u.role === 'owner' ? 'badge-owner' : 'badge-emp'}">${u.role}</span></td>
-          <td>${u.password}</td>
-          <td>${u.active !== false ? 'Active' : 'Inactive'}</td>
-          <td>${u.role === 'owner' ? 'Protected' : `<button class="btn btn-danger btn-sm" onclick="removeEmployee('${u.id}')">Remove</button>`}</td>
-        </tr>
-      `).join("");
+          <td>${pwDisplay}</td>
+          <td><span class="badge ${isActive ? 'badge-paid' : 'badge-inactive'}">${isActive ? 'Active' : 'Inactive'}</span></td>
+          <td>
+            ${u.role === 'owner'
+              ? '<span style="font-size:11px; color:var(--muted);">Protected</span>'
+              : `<div class="action-group">
+                   <button class="btn btn-outline btn-sm" onclick="openEditEmp('${u.id}')">Edit</button>
+                   <button class="btn ${isActive ? 'btn-gold' : 'btn-success'} btn-sm" onclick="toggleEmpStatus('${u.id}')">${isActive ? 'Disable' : 'Enable'}</button>
+                   <button class="btn btn-danger btn-sm" onclick="removeEmployee('${u.id}')">Remove</button>
+                 </div>`
+            }
+          </td>
+        </tr>`;
+      }).join("");
     }
 
     loadLocal();
+    startClock();
   </script>
 </body>
 </html>
